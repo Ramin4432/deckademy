@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deckademy: build your study deck for O Level, AS, A2, SSC and HSC.">
+  <meta name="theme-color" content="#0E141C">
+  <title>Deckademy: build your study deck</title>
+  <meta name="claude:search" content="A study space for school students styled as a collectible card game in deep space. Students create an account, pick their exam board (Cambridge, Oxford AQA, Pearson Edexcel or NCTB), their level and their subjects; each subject becomes a holographic card that tilts, flips to show syllabus topics and flies into their deck. An animated space wallpaper plays behind everything; the home screen puts the feature buttons on either side of it. Calm slate and muted blue surfaces with off-white text; the wallpaper is a quiet, desaturated slate blue.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E141C'/%3E%3Crect x='5' y='8' width='14' height='19' rx='4' fill='none' stroke='%23FF70C8' stroke-width='2.2' transform='rotate(-12 12 17)'/%3E%3Crect x='13' y='5' width='14' height='19' rx='4' fill='%230E151E' stroke='%2327EE92' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- The animated wallpaper: a 29 second seamless loop of the Spaceman live wallpaper.
+       MP4 first (smaller, plays in Chrome, Edge, Firefox and Safari); WebM as a fallback. -->
+  <video class="wallpaper" id="wallpaper" autoplay muted loop playsinline preload="auto"
+         poster="media/wallpaper.jpg" disablepictureinpicture aria-hidden="true">
+    <source src="media/wallpaper.mp4" type="video/mp4">
+    <source src="media/wallpaper.webm" type="video/webm">
+  </video>
+  <div class="wallpaper-tint" aria-hidden="true"></div>
+  <div class="wallpaper-dim" aria-hidden="true"></div>
+
+  <!-- The top bar: drawn once and kept, so it never flickers as screens change -->
+  <div id="bar-slot"></div>
+
+  <div id="app">
+    <noscript><p style="padding:24px">This app needs JavaScript. Turn it on in your browser settings and reload the page.</p></noscript>
+  </div>
+
+  <!-- The music player (js/music.js): outside the screens, so music carries on between pages -->
+  <div id="music-dock" class="mdock" hidden></div>
+
+  <!-- TEST: WebGL subject gallery. To remove it, delete this section, the two
+       gallery scripts below, and the "Arc gallery test" block in styles.css. -->
+  <section id="arc-test" class="arc-test" aria-labelledby="arc-test-title">
+    <div class="arc-pane">
+      <div class="arc-head">
+        <span class="chip arc-chip">Test</span>
+        <h2 id="arc-test-title">Subject gallery</h2>
+        <p class="arc-hint arc-hint-fine">Scroll down or drag the strip. The faster it moves, the more it bends.</p>
+        <p class="arc-hint arc-hint-touch">Swipe up or drag the strip sideways. The faster it moves, the more it bends.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order matters: data first, then storage, then the screens -->
+  <script src="js/curriculum.js"></script>
+  <!-- The link to the AS Progress database: the Supabase client (saved here so the app opens offline), then the sync -->
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/store.js"></script>
+  <!-- Study notes: one file per subject family, all plain scripts so the app opens from the file -->
+  <script src="js/notes/_core.js"></script>
+  <script src="js/notes/al-accounting.js"></script>
+  <script src="js/notes/al-business.js"></script>
+  <script src="js/notes/al-chem-inorganic.js"></script>
+  <script src="js/notes/al-chem-organic.js"></script>
+  <script src="js/notes/al-chem-physical.js"></script>
+  <script src="js/notes/al-cs.js"></script>
+  <script src="js/notes/al-econ.js"></script>
+  <script src="js/notes/al-math-pure.js"></script>
+  <script src="js/notes/al-math-stats.js"></script>
+  <script src="js/notes/al-phys-a2.js"></script>
+  <script src="js/notes/al-phys-as.js"></script>
+  <script src="js/notes/al-psych.js"></script>
+  <script src="js/notes/o-chemistry.js"></script>
+  <script src="js/notes/o-cs.js"></script>
+  <script src="js/notes/o-humanities.js"></script>
+  <script src="js/notes/o-languages.js"></script>
+  <script src="js/notes/o-maths.js"></script>
+  <script src="js/notes/o-physics.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <!-- Study records, the timer and the pages ported from AS Progress -->
+  <script src="js/track.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/bigscreen.js"></script>
+  <!-- Asks "Did you finish it?" when a calendar task's time is up, on any screen -->
+  <script src="js/checkin.js"></script>
+  <!-- Google Calendar: the Client ID goes in js/config.js -->
+  <script src="js/config.js"></script>
+  <script src="js/gcal.js"></script>
+  <!-- Music: YouTube or Spotify links, no setup needed -->
+  <script src="js/music.js"></script>
+  <!-- AI Helper: requests go to the Supabase function in supabase/functions/ai (no key in the browser) -->
+  <script src="js/ai.js"></script>
+  <script src="js/weakness.js"></script>
+  <script src="js/predict.js"></script>
+  <script src="js/ai-tools.js"></script>
+  <script src="js/ai-chat.js"></script>
+  <!-- The paper viewer loads pdf.js (js/vendor/pdfjs) itself, only when a browser has no PDF viewer of its own -->
+  <script src="js/paper.js"></script>
+  <script src="js/pages/kit.js"></script>
+  <script src="js/pages/board.js"></script>
+  <script src="js/pages/admin.js"></script>
+  <script src="js/pages/focus.js"></script>
+  <script src="js/pages/calendar.js"></script>
+  <script src="js/pages/tests.js"></script>
+  <script src="js/pages/notebook.js"></script>
+  <script src="js/pages/progress.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/pages/ai.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/arc-gallery.js"></script>
+  <script src="js/gallery-test.js"></script>
+</body>
+</html>
